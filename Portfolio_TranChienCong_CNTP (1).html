@@ -104,4 +104,23 @@ addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-ve],[data-
 if(d.b)moBai(+d.b);else if('ve' in d){an6();$('chinh').hidden=false;scrollTo({top:cu,behavior:'instant'})}
 else if(d.t){const s=t.closest('.k');A('[data-t]',s).forEach(x=>x.setAttribute('aria-pressed',x===t));A('[data-p]',s).forEach(x=>x.hidden=x.dataset.p!==d.t)}
 else{const m=!$('chinh').hidden;an6();$('chinh').hidden=false;$(d.d).scrollIntoView({behavior:m&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})}});
+</script>
+<!-- LINK BÁO CÁO 6 BÀI -->
+<style>
+.bc{display:flex;justify-content:space-between;align-items:center;gap:18px 30px;flex-wrap:wrap;margin-top:16px;background:#e6ecdf}
+.bc h2{margin-bottom:4px}
+.bc a{text-decoration:none}
+</style>
+<script>
+[
+  'https://docs.google.com/document/d/1jIUTurt36Go3bxC6ChlKTQywbyA0-0b5/edit',
+  'https://docs.google.com/document/d/1DIdFK8otEzhiPGMcWpWrn9woRK1n8qf7/edit#heading=h.wpmd1kj8ck30',
+  'https://docs.google.com/document/d/19ZhIhlmbAI3jyM3btS3YmyvV2EQbPjJq/edit#heading=h.9s3ugroei6q4',
+  'https://docs.google.com/document/d/12HPgWFkPofWELkLT3Q4WOQulqiMuBLL1/edit',
+  'https://docs.google.com/document/d/1W1kSS4tjw2GtemCQ912F_AWveq5vAFpk/edit#heading=h.tmmzrdo1lrub',
+  'https://docs.google.com/document/d/1GFfn8MCKhhyAFXIY9VHeS2vvhlFLsNbd/edit#heading=h.3jxhbnmpc445'
+].forEach((link, i) => {
+  document.querySelector('#bai' + (i + 1) + ' .dh').insertAdjacentHTML('beforebegin',
+    `<section class="k bc"><div><h2>Báo cáo thực hành bài ${i + 1}</h2><p>Bản đầy đủ trên Google Drive, mở trong thẻ mới.</p></div><a class="nut xl" href="${link}" target="_blank" rel="noopener">Xem báo cáo ↗</a></section>`);
+});
 </script></body></html>
