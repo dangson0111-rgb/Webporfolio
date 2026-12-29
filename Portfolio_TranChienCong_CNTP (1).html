@@ -5,6 +5,16 @@
 /* ===== PHẦN CỦA CHIẾN CÔNG: sửa chữ giữa hai dấu ` `, chừa một dòng trống để xuống đoạn =====
    Đây là BẢN NHÁP, Công đọc và sửa cho đúng ý mình. */
 const CONG = {
+  /* LINK BÁO CÁO: dán link Drive vào giữa hai dấu nháy. Để trống thì bài đó không hiện nút. */
+  baoCao: {
+    1: 'https://docs.google.com/document/d/1jIUTurt36Go3bxC6ChlKTQywbyA0-0b5/edit',
+    2: 'https://docs.google.com/document/d/1DIdFK8otEzhiPGMcWpWrn9woRK1n8qf7/edit#heading=h.wpmd1kj8ck30',
+    3: 'https://docs.google.com/document/d/19ZhIhlmbAI3jyM3btS3YmyvV2EQbPjJq/edit#heading=h.9s3ugroei6q4',
+    4: 'https://docs.google.com/document/d/12HPgWFkPofWELkLT3Q4WOQulqiMuBLL1/edit',
+    5: 'https://docs.google.com/document/d/1W1kSS4tjw2GtemCQ912F_AWveq5vAFpk/edit#heading=h.tmmzrdo1lrub',
+    6: 'https://docs.google.com/document/d/1GFfn8MCKhhyAFXIY9VHeS2vvhlFLsNbd/edit#heading=h.3jxhbnmpc445'
+  },
+
   hocDuoc: `Qua sáu bài, mình hiểu rõ hơn cách sắp xếp tài liệu, tìm nguồn đáng tin và đặt câu hỏi cho AI. Đây là những việc nhỏ nhưng dùng được cho hầu hết các môn học.
 
 Mình cũng thấy AI hữu ích khi cần gợi ý hoặc tóm tắt, còn nội dung chuyên ngành thì vẫn phải đối chiếu với giáo trình.`,
@@ -70,6 +80,7 @@ pre{font:300 16px/1.85 'Lexend',sans-serif;font-feature-settings:"tnum";white-sp
 @media(max-width:900px){nav{display:none}.tren{grid-template-columns:1fr;gap:40px}.chan{width:100%;max-width:400px;min-width:0;justify-self:start}.bia{background-position:58% center;background-image:linear-gradient(rgba(246,247,246,.97) 48%,rgba(246,247,246,.25) 78%),var(--hero)}.s5,.s6,.s7{grid-column:span 12}.bon{grid-template-columns:1fr 1fr}.day{grid-template-columns:1fr}.day li,.day li:first-child{clip-path:none;border-radius:12px;padding:15px 18px}.ds6{grid-template-columns:1fr 1fr}.dg>div:nth-child(n){grid-column:span 6}.px svg{min-width:640px}}
 @media(max-width:620px){body{padding:8px;font-size:16.5px}.so{grid-template-columns:1fr 1fr}.cao{grid-template-columns:1fr 1fr}.cao>*{min-height:290px;padding:16px}.cao>:first-child{grid-column:1/-1;min-height:360px}.cao b{font-size:20px}.ds6{grid-template-columns:1fr}.k{padding:22px}.o{padding-block:46px}header{min-height:72px}.dau{min-height:480px;padding-bottom:32px}.dau .anh{inset:74px 0 auto 0;height:205px;-webkit-mask:linear-gradient(transparent,#000 12% 86%,transparent);mask:linear-gradient(transparent,#000 12% 86%,transparent)}.dau{min-height:0}.dau .pill{margin-top:176px}.dau .trang{box-shadow:none}.luoi{gap:12px}.bang{gap:12px 22px;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.bc{display:flex;justify-content:space-between;align-items:center;gap:18px 30px;flex-wrap:wrap;margin-top:16px;background:#e6ecdf}.bc h2{margin-bottom:4px}a.nut{text-decoration:none}
 </style></head><body>
 <main id="chinh">
 <div class="pan bia" id="dautrang"><header><button class="lg" data-d="dautrang"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C4 9 10 4 20 4c0 10-5 16-13 15M5 21c1-6 5-10 10-12"/></svg>Chiến Công</button><nav aria-label="Mục chính"><button data-d="gioithieu">Giới thiệu</button><button data-d="saubai">Sáu bài</button><button data-d="danhgia">Đánh giá</button><button data-d="camnhan">Cảm nhận</button></nav><button class="nut ch" data-d="saubai">Xem sáu bài</button></header>
@@ -98,29 +109,12 @@ Recycle Bin: nơi khôi phục tệp xóa nhầm</pre></section><section class="
 <script>
 const $=i=>document.getElementById(i),A=(s,e=document)=>e.querySelectorAll(s),an=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 $('cn').innerHTML=[['Điều học được','hocDuoc','s7','#fff'],['Chỗ khó','khoKhan','s5 dam',''],['Việc sẽ làm tiếp','keHoach','s5 chanh',''],['Minh bạch về việc dùng AI','minhBach','s7 xanh','']].map(([t,k,c,b])=>CONG[k].trim()?`<div class="k ${c}" ${b?`style="background:${b}"`:''}><h2>${t}</h2>${CONG[k].trim().split(/\n\s*\n/).map(p=>`<p>${an(p)}</p>`).join('')}</div>`:'').join('');
+for(let n=1;n<7;n++){const l=(CONG.baoCao[n]||'').trim();if(!/^https?:\/\//i.test(l))continue;const h=an(l).replace(/"/g,'&quot;'),m='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',b=$('bai'+n);
+b.querySelector('.dh').insertAdjacentHTML('beforebegin',`<section class="k bc"><div><h2>Báo cáo thực hành bài ${n}</h2><p>Bản đầy đủ trên Google Drive, mở trong thẻ mới.</p></div><a class="nut xl" href="${h}" target="_blank" rel="noopener">Xem báo cáo${m}</a></section>`)}
 let cu=0;const an6=()=>A('.tb').forEach(x=>x.hidden=true);
 function moBai(n){if(!$('chinh').hidden)cu=scrollY;$('chinh').hidden=true;an6();$('bai'+n).hidden=false;scrollTo({top:0,behavior:'instant'});$('bai'+n).querySelector('h1').focus({preventScroll:true})}
 addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-ve],[data-d],[data-t]');if(!t)return;const d=t.dataset;
 if(d.b)moBai(+d.b);else if('ve' in d){an6();$('chinh').hidden=false;scrollTo({top:cu,behavior:'instant'})}
 else if(d.t){const s=t.closest('.k');A('[data-t]',s).forEach(x=>x.setAttribute('aria-pressed',x===t));A('[data-p]',s).forEach(x=>x.hidden=x.dataset.p!==d.t)}
 else{const m=!$('chinh').hidden;an6();$('chinh').hidden=false;$(d.d).scrollIntoView({behavior:m&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'})}});
-</script>
-<!-- LINK BÁO CÁO 6 BÀI -->
-<style>
-.bc{display:flex;justify-content:space-between;align-items:center;gap:18px 30px;flex-wrap:wrap;margin-top:16px;background:#e6ecdf}
-.bc h2{margin-bottom:4px}
-.bc a{text-decoration:none}
-</style>
-<script>
-[
-  'https://docs.google.com/document/d/1jIUTurt36Go3bxC6ChlKTQywbyA0-0b5/edit',
-  'https://docs.google.com/document/d/1DIdFK8otEzhiPGMcWpWrn9woRK1n8qf7/edit#heading=h.wpmd1kj8ck30',
-  'https://docs.google.com/document/d/19ZhIhlmbAI3jyM3btS3YmyvV2EQbPjJq/edit#heading=h.9s3ugroei6q4',
-  'https://docs.google.com/document/d/12HPgWFkPofWELkLT3Q4WOQulqiMuBLL1/edit',
-  'https://docs.google.com/document/d/1W1kSS4tjw2GtemCQ912F_AWveq5vAFpk/edit#heading=h.tmmzrdo1lrub',
-  'https://docs.google.com/document/d/1GFfn8MCKhhyAFXIY9VHeS2vvhlFLsNbd/edit#heading=h.3jxhbnmpc445'
-].forEach((link, i) => {
-  document.querySelector('#bai' + (i + 1) + ' .dh').insertAdjacentHTML('beforebegin',
-    `<section class="k bc"><div><h2>Báo cáo thực hành bài ${i + 1}</h2><p>Bản đầy đủ trên Google Drive, mở trong thẻ mới.</p></div><a class="nut xl" href="${link}" target="_blank" rel="noopener">Xem báo cáo ↗</a></section>`);
-});
 </script></body></html>
