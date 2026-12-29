@@ -4,8 +4,8 @@
 <script>
 /* ===== PHẦN CỦA YẾN NGỌC: sửa chữ giữa các dấu nháy, chừa một dòng trống để xuống đoạn ===== */
 const YENNGOC = {
-  /* ẢNH ĐẠI DIỆN: để ảnh cùng chỗ với file này, đặt tên avatar.jpg hoặc avatar.png */
-  avatarnyn.jpg,
+  /* ẢNH ĐẠI DIỆN: để ảnh cùng chỗ với file này, đặt tên avatarnyn.jpg hoặc avatar.jpg (.png cũng được) */
+
   /* PHÔNG CHỮ: đổi số 1, 2 hoặc 3 để thử
      1 = tròn mập + chữ viết tay,  2 = tròn gọn + chữ nghiêng mềm,  3 = nét bút viết tay */
   kieuChu: 1,
@@ -33,11 +33,13 @@ Trang này lưu lại sáu bài thực hành của học phần Nhập môn Côn
   keHoach: `Luôn mở bài gốc trước khi trích dẫn, cập nhật việc nhóm ngay khi làm xong và tự lập dàn ý trước khi hỏi AI.`,
   minhBach: `Trang web và phần chữ được soạn với sự hỗ trợ của AI, dựa trên các báo cáo của mình. Hình sticker là tranh vẽ riêng cho trang này, cũng do AI hỗ trợ.`
 };
-(function(){const P={1:['Paytone One','Pacifico','Paytone+One&family=Pacifico'],2:['Baloo 2','Lobster','Baloo+2:wght@800&family=Lobster'],3:['Playpen Sans','Playpen Sans','Playpen+Sans:wght@700;800']},c=P[YENNGOC.kieuChu]||P[1],l=document.createElement('link');
+(function(){const P={1:['Coiny','Pacifico','Coiny&family=Pacifico'],2:['Baloo 2','Lobster','Baloo+2:wght@800&family=Lobster'],3:['Playpen Sans','Playpen Sans','Playpen+Sans:wght@700;800']},c=P[YENNGOC.kieuChu]||P[1],l=document.createElement('link');
 l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+c[2]+'&family=Nunito:wght@500;600;700;800&display=swap';document.head.append(l);
-document.documentElement.style.setProperty('--d',`'${c[0]}'`);document.documentElement.style.setProperty('--s',`'${c[1]}'`);document.documentElement.dataset.chu=YENNGOC.kieuChu})();
+document.documentElement.style.setProperty('--d',(c[0]=='Coiny'?"'ChuV',":'')+`'${c[0]}'`);document.documentElement.style.setProperty('--s',`'${c[1]}'`);document.documentElement.dataset.chu=YENNGOC.kieuChu})();
 </script>
 <style>
+/* chữ V, v vẽ riêng cho phông Coiny, vì V gốc trông giống U */
+@font-face{font-family:ChuV;unicode-range:U+56,U+76;src:url(data:font/woff2;base64,d09GMgABAAAAAAHcAAoAAAAAA4wAAAGTAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAPAqCNIIiATYCJAMMCwgABCAFVwcoG8ICYJ4FdsvHSx9llCELbTbbLMrwWBhEMdb27t6lmSPNvKk2EWnEwlAzJJLZ389tcXEOHuIIiVCJEIlijQTZJKu9kFgoXzLe5tfBYSIHRKEF1M7+lI+AGDgd7368h2xq5/rvPCuQhAIa+TTsCyQUYFBz2xE0sX0RBA12fxHThvRx4kBRARicBZa40We+wHUAKAeoaUAilxl2UANcjaBHbP7/gen//b8X5YbpAhS4Au4AIMcMCNLbvZvwiPXLDonEikT7FHdNSYknLo17sSSWqH0DSyHpD7ovUv+Twf3yEtulMC5MRyLtU/hp3n58uNxhVMykMT+ZLoyBuibl9SS+4li1NdCQberG8Uz2rcqUGgr3H0+DRvtxk1sgCu34O0QzIXUqP9wfzpahmyekQRkABBCYuV2RZLjvlTV7AnhcvXktbvP9/+m+PgCGAiDwaIdLfPi2Jwhog8kLsqbw2UYvckGhd9DBUXBA6TU3DgxxeBE8+INzJUR8NF2Kf5P1P5hR9rhmiTm22eWaI9a5QBFuNN2sAgA=)}
 :root{--k:#2d1b52;--m:#5d4f7a;--h:#ff7eb6;--hn:#ffe3ef;--x:#4fd3d8;--xn:#dcf8f8;--v:#ffd43b;--vn:#fff6cf;--la:#9be15d;--lan:#e9fad9;--t:#b79bff;--tn:#eee7ff;--c:#ff9f43;--cn:#ffead2;--l:#dcd3ec;--g:Nunito,Arial,sans-serif;--mo:var(--g);--b:2.500px solid var(--k)}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{font:600 17.500px/1.65 var(--g);color:var(--k);background:#fffdf8;overflow-x:hidden}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}a{color:#5b35d5;text-underline-offset:3px}img{display:block;max-width:100%}
@@ -141,7 +143,7 @@ $('#gt').innerHTML=doan(YENNGOC.gioiThieu);
 $('#tt').innerHTML=[['Ngành','Tâm lý học'],['Lớp',YENNGOC.lop],['Mã sinh viên',YENNGOC.maSinhVien]].filter(x=>x[1].trim()).map(x=>`<div><dt>${x[0]}</dt><dd>${an(x[1])}</dd></div>`).join('');
 $('#tk').innerHTML=[['Mong muốn khi học','mongMuon','t1'],['Điều học được','hocDuoc','t3'],['Khó khăn','khoKhan','t2'],['Kế hoạch tiếp theo','keHoach','v'],['Minh bạch về việc dùng AI','minhBach','r']].filter(x=>YENNGOC[x[1]].trim()).map(x=>`<div class="o ${x[2]}"><h3>${x[0]}</h3>${doan(YENNGOC[x[1]])}</div>`).join('');
 $$('[data-bc]').forEach(e=>{const l=(YENNGOC.baoCao[e.dataset.bc]||'').trim();if(/^https?:\/\//i.test(l))e.innerHTML=`<a class="nut" href="${an(l)}" target="_blank" rel="noopener">Xem báo cáo ↗</a>`;else e.hidden=true});
-(function thu(d){if(!d.length)return;const a=new Image;a.alt='Ảnh đại diện Nguyễn Yến Ngọc';a.onload=()=>$('.av>div').append(a);a.onerror=()=>thu(d.slice(1));a.src='avatar.'+d[0]})(['jpg','png','jpeg','webp']);
+(function thu(d){if(!d.length)return;const a=new Image;a.alt='Ảnh đại diện Nguyễn Yến Ngọc';a.onload=()=>$('.av>div').append(a);a.onerror=()=>thu(d.slice(1));a.src=d[0]})(['avatarnyn','avatar'].flatMap(t=>['jpg','png','jpeg','webp'].map(x=>t+'.'+x)));
 function moBai(n){$('#chinh').hidden=true;$$('.tr').forEach(x=>x.hidden=x.id!='bai'+n);scrollTo({top:0,behavior:'instant'});$('#bai'+n+' h1').focus({preventScroll:true});sang('saubai')}
 function ve(id){$$('.tr').forEach(x=>x.hidden=true);$('#chinh').hidden=false;if(id=='dautrang')scrollTo({top:0,behavior:'instant'});else $('#'+id).scrollIntoView({behavior:'instant'})}
 function sang(id){$$('nav button').forEach(b=>{const o=b.dataset.d==id;b.classList.toggle('on',o);o?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})}
