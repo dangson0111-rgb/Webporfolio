@@ -100,6 +100,7 @@ section.s{padding:72px 0 40px}.big{font-size:clamp(44px,7vw,92px);letter-spacing
 .card{position:relative;background:#fff;padding:18px 18px 24px;box-shadow:0 10px 30px rgba(29,27,30,.1);display:flex;flex-direction:column;transition:transform .25s}.card:hover{transform:rotate(-.8deg) translateY(-4px)}
 .card svg.art{display:block;width:100%;height:auto}.card p.mono{font-size:14px;color:var(--plum);font-weight:700;margin:18px 0 6px}.card h3{font-size:25px;color:var(--blue)}.card p{margin:10px 0 20px;flex:1}
 .card .tape{top:-16px;right:26px;transform:rotate(8deg)}.card:nth-child(3n+2) .tape{right:auto;left:26px;transform:rotate(-7deg)}
+.kh{font-style:italic;text-wrap:pretty}.top .kh{font-size:20px}
 /* Evidence, rubric */
 .list{padding:8px 30px;margin-top:44px}.row{display:grid;grid-template-columns:1.1fr 1.5fr 1.1fr auto;gap:26px;padding:24px 0;align-items:center}.row+.row{border-top:1px solid #e4dfe0}.row h3{font-size:21px;color:var(--blue)}.row small{font-size:14px;color:var(--mut)}
 .tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:14px;margin:3px 4px 3px 0;background:var(--pink)}.tag:nth-child(even){background:var(--sky)}
@@ -187,22 +188,22 @@ footer{border-top:1px solid #e4dfe0;margin-top:60px;padding:28px 0;color:var(--m
 const K='stroke="#1d1b1e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
 const hinh=(nen,trong,mo)=>`<svg class="art" viewBox="0 0 400 290" role="img" aria-label="${mo}"><rect width="400" height="290" fill="${nen}"/><g ${K} fill="#fff">${trong}</g></svg>`;
 const BAI=[
-{ten:'Thao tác cơ bản với tệp tin và thư mục',mo:'Sắp xếp tài liệu để lúc cần là tìm thấy, và xóa mà không mất nhầm.',tag:['macOS','Finder','Khôi phục tệp'],
+{ten:'Thao tác cơ bản với tệp tin và thư mục',mo:'“Sắp xếp khoa học – Truy xuất dễ dàng – Quản lý an toàn.”',tag:['macOS','Finder','Khôi phục tệp'],
  anh:hinh('#cbe4ff','<rect x="70" y="60" width="260" height="190" rx="8" fill="#046299"/><rect x="90" y="80" width="220" height="68" rx="4"/><rect x="90" y="162" width="220" height="68" rx="4" fill="#ffd9eb"/><rect x="164" y="98" width="72" height="24" rx="3"/><rect x="164" y="180" width="72" height="24" rx="3"/><path d="M186 134h28M186 216h28"/><path d="M118 80V42l70-10 12 48" fill="#f9b8d6"/><path d="M210 80 222 26l64 14-8 40"/>','Tủ phiếu thư viện với các tập tài liệu'),
 },
-{ten:'Tìm kiếm và đánh giá thông tin học thuật',mo:'Tìm và chấm độ tin cậy 12 tài liệu về tự do, lựa chọn và trách nhiệm trong triết học hiện sinh của Sartre.',tag:['Google Scholar','Đánh giá nguồn','Harvard'],
+{ten:'Tìm kiếm và đánh giá thông tin học thuật',mo:'“Tìm kiếm có định hướng – Đánh giá có cơ sở – Tiếp nhận có chọn lọc.”',tag:['Google Scholar','Đánh giá nguồn','Harvard'],
  anh:hinh('#ffd9eb','<path d="M200 90c-40-28-90-30-140-16v150c50-14 100-12 140 16 40-28 90-30 140-16V74c-50-14-100-12-140 16Z"/><path d="M200 90v150M88 112c28-5 56-3 84 8M88 144c28-5 56-3 84 8M88 176c20-4 40-3 58 2"/><circle cx="268" cy="136" r="52" fill="#cbe4ff"/><path d="m306 174 46 50" stroke-width="16"/><path d="M246 128h44M246 146h30"/>','Quyển sách mở và kính lúp'),
 },
-{ten:'Viết Prompt hiệu quả cho các tác vụ học tập',mo:'So sánh prompt cơ bản, cải tiến và nâng cao qua ba tác vụ học tập về triết học Sartre.',tag:['Role prompting','Task decomposition','Few-shot'],
+{ten:'Viết Prompt hiệu quả cho các tác vụ học tập',mo:'“Đặt câu hỏi sắc bén – Khơi mở tư duy – Khai thác tri thức.”',tag:['Role prompting','Task decomposition','Few-shot'],
  anh:hinh('#cbe4ff','<path d="M48 62h176q16 0 16 16v72q0 16-16 16H116l-34 30v-30H48q-16 0-16-16V78q0-16 16-16Z" fill="#046299"/><path d="M180 134h168q16 0 16 16v66q0 16-16 16h-24v30l-34-30H180q-16 0-16-16v-66q0-16 16-16Z"/><path d="M112 96c4-18 40-18 40 2 0 14-20 14-20 28" fill="none" stroke="#fff" stroke-width="8"/><path d="M132 142v1" stroke="#fff" stroke-width="10"/><path d="M196 166h132M196 194h86"/>','Hai bong bóng hội thoại, một bên là dấu hỏi'),
 },
-{ten:'Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm',mo:'Dùng Trello, Google Docs, Google Drive và Messenger trong một tuần làm dự án GRAC với vai trò trưởng nhóm.',tag:['Trello','Google Docs','Google Drive','Messenger'],
+{ten:'Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm',mo:'“Phân công rõ ràng – Phối hợp nhịp nhàng – Hoàn thành đúng hạn.”',tag:['Trello','Google Docs','Google Drive','Messenger'],
  anh:hinh('#ffd9eb','<ellipse cx="200" cy="164" rx="118" ry="62" fill="#046299"/><ellipse cx="200" cy="154" rx="118" ry="62"/><circle cx="84" cy="84" r="28" fill="#f9b8d6"/><circle cx="200" cy="56" r="28" fill="#cbe4ff"/><circle cx="316" cy="84" r="28" fill="#f9b8d6"/><circle cx="66" cy="210" r="28" fill="#cbe4ff"/><circle cx="334" cy="210" r="28" fill="#cbe4ff"/><path d="M150 138h42v32h-42zM210 130h46v34h-46z" fill="#ffd9eb"/><path d="M176 186h60"/>','Năm người quanh một bàn tròn'),
 },
-{ten:'Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung',mo:'Dùng ChatGPT, AI tạo hình ảnh và Canva AI để làm poster DigitalCare, giúp người lớn tuổi dùng Internet an toàn.',tag:['ChatGPT','AI tạo hình ảnh','Canva AI'],
+{ten:'Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung',mo:'“Ý tưởng của con người – Hỗ trợ từ AI – Sản phẩm có kiểm chứng.”',tag:['ChatGPT','AI tạo hình ảnh','Canva AI'],
  anh:hinh('#cbe4ff','<rect x="112" y="24" width="176" height="242" rx="10"/><rect x="112" y="24" width="176" height="50" rx="10" fill="#046299"/><path d="M138 49h124" stroke="#fff"/><circle cx="172" cy="112" r="17" fill="#ffd9eb"/><circle cx="228" cy="112" r="17" fill="#f9b8d6"/><path d="M144 164c0-40 56-40 56 0c0-40 56-40 56 0Z" fill="#cbe4ff"/><path d="M160 192h100M160 216h100M160 240h70"/><path d="M138 192h2M138 216h2M138 240h2" stroke="#046299"/>','Poster có hình hai người và các dòng hướng dẫn'),
 },
-{ten:'Sử dụng AI có trách nhiệm trong học tập và nghiên cứu',mo:'Phân tích các vấn đề đạo đức khi dùng AI và xây dựng bộ 7 nguyên tắc cá nhân.',tag:['Liêm chính học thuật','Trích dẫn','Đạo đức AI'],
+{ten:'Sử dụng AI có trách nhiệm trong học tập và nghiên cứu',mo:'“Tư duy độc lập – Sử dụng minh bạch – Chịu trách nhiệm đến cùng.”',tag:['Liêm chính học thuật','Trích dẫn','Đạo đức AI'],
  anh:hinh('#cbe4ff','<path d="M200 44v186M140 246h120M200 66H92M200 66h108" stroke-width="7"/><circle cx="200" cy="46" r="12" fill="#f9b8d6"/><path d="M92 66 52 160M92 66l40 94M308 66l-40 94M308 66l40 94"/><path d="M46 160h92c-4 40-88 40-92 0Z" fill="#046299"/><path d="M262 160h92c-4 40-88 40-92 0Z" fill="#ffd9eb"/>','Chiếc cân hai đĩa'),
 }
 ];
@@ -216,8 +217,8 @@ const $=i=>document.getElementById(i);
 const an=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const doan=s=>`<div class="txt">${s.trim().split(/\n\s*\n/).map(p=>`<p>${an(p)}</p>`).join('')}</div>`;
 const nut=(l,c='t',n='')=>/^(javascript|data):/i.test(l.trim())?'':`<a class="pill ${c} mono" href="${an(l)}" target="_blank" rel="noopener">Mở bài thực hành${n?" 0"+n:""}</a>`;
-$('cards').innerHTML=BAI.map((b,i)=>`<article class="card"><span class="tape"></span>${b.anh}<p class="mono" style="flex:none">Chương ${i+1}</p><h3>Bài thực hành 0${i+1}: ${b.ten}</h3><p>${b.mo}</p><div><button class="pill b mono" data-bai="${i+1}" aria-label="Xem chi tiết bài ${i+1}">Xem chi tiết</button></div></article>`).join('');
-$('rows').innerHTML=BAI.map((b,i)=>`<div class="row"><div><h3>Bài thực hành 0${i+1}: ${b.ten}</h3><small class="mono">Chương ${i+1}</small></div><p>${b.mo}</p><div>${b.tag.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="hai"><button class="pill t mono" data-bai="${i+1}" aria-label="Xem bài ${i+1}">Xem bài</button>${M.bai[i+1].baoCao?nut(M.bai[i+1].baoCao,'b',i+1):''}</div></div>`).join('');
+$('cards').innerHTML=BAI.map((b,i)=>`<article class="card"><span class="tape"></span>${b.anh}<p class="mono" style="flex:none">Chương ${i+1}</p><h3>Bài thực hành 0${i+1}: ${b.ten}</h3><p class="kh">${b.mo}</p><div><button class="pill b mono" data-bai="${i+1}" aria-label="Xem chi tiết bài ${i+1}">Xem chi tiết</button></div></article>`).join('');
+$('rows').innerHTML=BAI.map((b,i)=>`<div class="row"><div><h3>Bài thực hành 0${i+1}: ${b.ten}</h3><small class="mono">Chương ${i+1}</small></div><p class="kh">${b.mo}</p><div>${b.tag.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="hai"><button class="pill t mono" data-bai="${i+1}" aria-label="Xem bài ${i+1}">Xem bài</button>${M.bai[i+1].baoCao?nut(M.bai[i+1].baoCao,'b',i+1):''}</div></div>`).join('');
 $('rub').innerHTML=TC.map(([k,t,d,c])=>{const n=Math.max(0,Math.min(5,+M.tuCham[k]||0));return `<div class="box"><h3>${t}</h3><p>${d}</p><p class="co"><b>Xem ở:</b> ${c}</p>${n?`<div class="dots">${[1,2,3,4,5].map(x=>`<i class="${x<=n?'on':''}"></i>`).join('')}<span>${n}/5</span></div>`:''}</div>`}).join('');
 const o=v=>doan(v);
 addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;const p=t.closest('.sec');p.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===t));p.querySelectorAll('[data-tp]').forEach(x=>x.hidden=x.dataset.tp!==t.dataset.tab)});
@@ -231,7 +232,7 @@ let cuon=0;
 function moBai(n){const b=BAI[n-1],m=M.bai[n];if($('ct').hidden)cuon=scrollY;$('chinh').hidden=true;$('ct').hidden=false;
 $('ctw').innerHTML=`<button class="pill t mono" data-ve>← Về trang chính</button>
 <div class="sheet" style="margin-top:28px"><div class="bar mono" style="background:${MAU[n-1]}">Bài ${n} / 6<span>${CT[n-1][1]}</span></div><div class="in">
-<div class="top"><div><p class="mono" style="color:var(--plum);font-weight:700">Trần Ngọc Minh, Chương ${n}</p><h1 tabindex="-1"><small class="mono">Bài thực hành 0${n}</small>${b.ten}</h1><p>${b.mo}</p>${m.baoCao?`<p style="margin-top:22px">${nut(m.baoCao,"b",n)}</p>`:""}</div><div class="card"><span class="tape"></span>${b.anh}</div></div>
+<div class="top"><div><p class="mono" style="color:var(--plum);font-weight:700">Trần Ngọc Minh, Chương ${n}</p><h1 tabindex="-1"><small class="mono">Bài thực hành 0${n}</small>${b.ten}</h1><p class="kh">${b.mo}</p>${m.baoCao?`<p style="margin-top:22px">${nut(m.baoCao,"b",n)}</p>`:""}</div><div class="card"><span class="tape"></span>${b.anh}</div></div>
 ${CT[n-1][0]}
 <section class="sec" style="background:var(--pink)"><h2>${'Kết luận'}</h2><p>${CT[n-1][2]}</p></section>
 ${m.baiLam.trim()||m.anh?`<section class="sec"><h2>Bài làm của Minh</h2>${m.baiLam.trim()?doan(m.baiLam):''}${m.anh?`<img class="anh" src="${an(m.anh)}" alt="Minh chứng bài ${n}">`:''}</section>`:''}</div></div>
