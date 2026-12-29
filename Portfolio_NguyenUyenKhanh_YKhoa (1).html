@@ -8,7 +8,16 @@
    Các đoạn cảm nhận là BẢN NHÁP, Khánh đọc và sửa cho đúng ý mình. */
 const KHANH = {
   anhDaiDien: '',
-  baoCao: { 1:'', 2:'', 3:'', 4:'', 5:'', 6:'' },   // dán link báo cáo nếu có
+  /* LINK BÁO CÁO THỰC HÀNH: dán link vào giữa hai dấu ' ', ví dụ 'https://drive.google.com/file/d/.../view'
+     Link Drive nhớ mở quyền "Bất kỳ ai có đường liên kết". Bài để trống thì hiện chữ "Đang cập nhật". */
+  baoCao: {
+    1: 'https://drive.google.com/file/d/1eIozPuhSQaLlYLPx4ZV0fZsIA2NFBa7L/view?usp=sharing',
+    2: 'https://drive.google.com/file/d/1p-B9tuLOnUFoGfhLatdOXDJ6saNzGW4l/view?usp=sharing',
+    3: 'https://drive.google.com/file/d/1VwOpsZzbu-ivKi_LOPXdU4JDwJONzC-P/view?usp=sharing',
+    4: 'https://drive.google.com/file/d/1dypB5S0RFAfiiotLnFclR3yeyO5KgKtg/view?usp=sharing',
+    5: 'https://drive.google.com/file/d/193HsBsaY9dKyC04uKStnDkC8-ZSCLUK5/view?usp=sharing',
+    6: 'https://drive.google.com/file/d/12bb9DYmxIgl8S0gYIChTgb1SV25Iwssd/view?usp=sharing'
+  },
   hocDuoc: `Điều em giữ lại từ học phần này là câu hỏi "lấy ở đâu ra?". Câu hỏi đó dùng được cho một tệp trong máy, một con số trong bài báo và một câu trả lời của AI.
 
 Với người học Y, trả lời được câu đó quan trọng hơn trả lời nhanh.`,
@@ -53,6 +62,7 @@ section.p{padding:84px 0 20px}.giua{text-align:center}.big{font-size:clamp(34px,
 .dgl{display:grid;gap:0;margin-top:44px}.dgl>div{display:grid;grid-template-columns:1.1fr 2fr auto;gap:30px;padding:24px 4px;border-top:1.5px solid #dcdfe2;align-items:center}.dgl h3{font-size:24px;font-weight:500;letter-spacing:-.04em}.dgl span{font:14px 'JetBrains Mono',monospace;background:var(--l);padding:6px 14px;border-radius:99px}
 .cn .k h2{margin-bottom:12px}.cuoi{margin-top:90px;padding:70px 24px 60px}.cuoi .big{color:#fff}.cuoi .cta{margin-top:30px}.cuoi small{display:inline-block;margin-top:70px;font-size:15px;background:rgba(4,66,118,.62);padding:7px 18px;border-radius:99px}
 /* trang bài */
+.bc{display:flex;align-items:center;gap:22px;background:#e3f2fd}.bc>.i{width:60px;height:60px;padding:15px;border-radius:17px;background:var(--t);color:#fff}.bc div{flex:1;min-width:0}.bc h2{margin:0 0 4px}.bc .nut{font-weight:400}.cho{font:14.5px 'JetBrains Mono',monospace;border:1.5px dashed #5d6166;border-radius:99px;padding:11px 20px;white-space:nowrap}@media(max-width:620px){.bc{flex-wrap:wrap;gap:14px}.bc div{flex-basis:100%}}
 .nho2{padding:26px 24px 84px;background-image:linear-gradient(rgba(5,84,146,.86),rgba(5,100,172,.62) 62%,rgba(8,120,200,.12)),var(--sky)}.nho2 .mo{position:absolute;left:24px;top:24px}.nho2 .lab{margin-top:76px}.nho2 h1{font-size:clamp(36px,5.2vw,72px);margin:12px auto 0;max-width:14em}.tb .luoi{margin-top:18px}
 pre{font:14.5px/1.8 'JetBrains Mono',monospace;overflow-x:auto}.den pre{color:#dff8a0}.to{font:15.5px/1.6 'JetBrains Mono',monospace;background:#fff;color:var(--k);padding:14px 18px;border-radius:14px;margin:0 0 18px;overflow-wrap:anywhere}.ds+.to{margin:22px 0 0}
 .ds{list-style:none;padding:0}.ds li{padding:11px 0;border-top:1.5px solid color-mix(in srgb,currentColor 18%,transparent)}.ds li:first-child{border:0;padding-top:0}
@@ -104,7 +114,7 @@ const $=i=>document.getElementById(i),A=(s,e=document)=>e.querySelectorAll(s),an
 const doan=s=>s.trim().split(/\n\s*\n/).map(p=>`<p>${an(p)}</p>`).join('');
 $('av').outerHTML=KHANH.anhDaiDien?`<img src="${an(KHANH.anhDaiDien)}" alt="Ảnh chân dung Nguyễn Uyên Khánh">`:'<b aria-hidden="true">UK</b>';
 $('cn').innerHTML=[['Điều học được','hocDuoc','s7'],['Chỗ khó','khoKhan','s5 den'],['Việc sẽ làm tiếp','keHoach','s5 lime'],['Minh bạch về việc dùng AI','minhBach','s7 troi']].map(([t,k,c])=>KHANH[k].trim()?`<div class="k ${c}"><h2>${t}</h2>${doan(KHANH[k])}</div>`:'').join('');
-for(let i=1;i<7;i++){const l=KHANH.baoCao[i].trim();if(l&&!/^(javascript|data):/i.test(l))$('bai'+i).querySelector('.ket').insertAdjacentHTML('beforebegin',`<p style="text-align:center;margin-top:30px"><a class="nut vien" target="_blank" rel="noopener" href="${an(l)}">Xem báo cáo bài ${i}</a></p>`)}
+for(let i=1;i<7;i++){let l=String(KHANH.baoCao[i]||'').trim();if(/^(javascript|data):/i.test(l))l='';if(/^(www\.|drive\.google|docs\.google)/i.test(l))l='https://'+l;const b=$('bai'+i);b.querySelector('.luoi').insertAdjacentHTML('beforeend',`<section class="k s12 bc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><div><h2>Báo cáo thực hành bài ${i}</h2><p>${an(b.querySelector('h1').textContent)}</p></div>${l?`<a class="nut l" target="_blank" rel="noopener" href="${an(l)}">Xem báo cáo<i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></i></a>`:'<span class="cho">Đang cập nhật</span>'}</section>`)}
 /* ảnh b1, b5: thử .png rồi .jpg; không có thì b1 hiện nhắc, b5 hiện hình vẽ sẵn */
 A('.anh img').forEach(m=>{const loi=()=>{if(m.src.endsWith('.png')){m.src=m.getAttribute('src').replace('.png','.jpg');return}const f=m.closest('.anh'),n=f.querySelector('.thieu');if(n){m.hidden=true;n.hidden=false}else{f.hidden=true;f.nextElementSibling.hidden=false}};m.addEventListener('error',loi);if(m.complete&&!m.naturalWidth)loi()});
 /* băng chuyền cong */
